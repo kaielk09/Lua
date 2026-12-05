@@ -34,7 +34,8 @@ def show_help(colors):
         ("Generowanie kodu", "napisz kod ekwipunku"),
         ("Budowanie projektu", "/build system ekwipunku"),
         ("Analiza pliku", "/analyze player.lua"),
-        ("Historia", "/history"),\n        ("Pomoc", "/help"),
+        ("Historia", "/history"),
+        ("Pomoc", "/help"),
         ("Wyjście", "/exit"),
     ]
     for label, example in lines:
