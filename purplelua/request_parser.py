@@ -17,7 +17,7 @@ FEATURES = {
     "commands": ("komend", "command", "polecen"),
     "config": ("konfigurac", "ustawien", "config", "settings"),
     "logger": ("logowanie", "logger", "logi", "dziennik"),
-    "events": ("zdarzen", "event", "wydarzen", "sygnał"),
+    "events": ("zdarzen", "zdarze", "event", "wydarzen", "sygnał"),
     "state": ("maszyn stan", "state machine", "stany", "stanów"),
     "save": ("zapis", "save", "wczytaj", "load", "postęp", "postep"),
 }
