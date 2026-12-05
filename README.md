@@ -1,48 +1,63 @@
 # Purple Lua AI
 
-Lokalny asystent programistyczny Lua działający bez zewnętrznych API, gotowych modeli AI i trenowania.
+Lokalny asystent programistyczny do Lua z kolorowym terminalem dla Windows CMD, PowerShell, Linux i Termux.
 
-## Uruchamianie w terminalu
+## Wpisuj własne opisy
 
-Wymagany Python 3.10+.
+Nie musisz znać specjalnych komend ani wybierać z krótkiej listy. Napisz własnymi słowami, co chcesz stworzyć:
 
+- `Zrób mi system ekwipunku z 40 slotami`
+- `Stwórz grę survival z ekwipunkiem, zapisem postępu i zdarzeniami`
+- `Napisz system komend z konfiguracją i loggerem`
+- `Dodaj maszynę stanów do mojego projektu`
+
+Silnik analizuje opis, rozpoznaje dostępne komponenty, układa plan i składa kod Lua z lokalnych modułów. Dla nierozpoznanych opisów tworzy ogólny szkielet z zachowanym opisem zamiast udawać, że zaimplementował nieznane funkcje.
+
+## Uruchomienie
+
+Windows:
+```bat
+git clone https://github.com/kaielk09/Lua.git
+cd Lua
+py main.py
+```
+
+Termux:
 ```bash
+pkg install python git
+git clone https://github.com/kaielk09/Lua.git
+cd Lua
 python main.py
 ```
 
-Uruchomi to interaktywny terminal z kolorami. Możesz wpisywać pytania, prośby o kod i polecenia.
-
-Przykłady:
-- `wyjaśnij pairs`
-- `napisz kod ekwipunku`
-- `/generate system komend`
-- `/build system ekwipunku`
-- `/analyze player.lua`
-- `/help`
-- `/exit`
-
-Kolory działają w nowoczesnym Windows CMD, PowerShell, Linux i Termux. Można je wyłączyć przez `python main.py --no-color`.
-
-## Polecenia jednorazowe
-
+Linux:
 ```bash
-python main.py chat "Wyjaśnij pairs"
-python main.py explain ipairs
-python main.py generate ekwipunek
-python main.py analyze player.lua
-python main.py fix player.lua --dry-run
-python main.py build "system ekwipunku" --output ./generated
-python main.py about
+python3 main.py
 ```
 
-## Windows EXE
+## Polecenia
 
-Uruchom `build_windows.bat`. Plik pojawi się w `dist/PurpleLuaAI.exe`. EXE jest przeznaczony dla Windows; na Termux i Linux uruchamiaj źródła przez Python.
+- Zwykły opis — analiza i generowanie kodu.
+- `/build <opis>` — zapisuje projekt do `purplelua_project`; istniejące pliki nie są nadpisywane.
+- `/generate <opis>` — pokazuje kod.
+- `/analyze plik.lua` — analiza statyczna.
+- `/history` — ostatnie polecenia.
+- `/clear`, `/help`, `/exit`.
 
-## GUI
+Jednorazowo:
+```bash
+python main.py chat "Zrób grę survival z ekwipunkiem i zapisem postępu"
+python main.py build "System komend z konfiguracją i loggerem"
+```
 
-Uruchom GUI poleceniem `python -m desktop.app` na komputerze z Pythonem i Tkinterem.
+## EXE Windows
 
-## Uczciwe ograniczenia
+```bat
+build_windows.bat
+```
 
-To silnik algorytmiczny, nie LLM. Rozpoznaje jawne wzorce, korzysta z lokalnej bazy wiedzy, reguł analizy i szablonów. Nie rozumie dowolnych poleceń tak jak duży model językowy. Nieznane żądania zgłasza zamiast wymyślać odpowiedź.
+Wynik: `dist/PurpleLuaAI.exe`. Na Termux i Linux uruchamiaj źródła przez Python.
+
+## Ograniczenia
+
+To nie jest LLM. Projekt nie używa zewnętrznych API, gotowych modeli ani treningu. Rozumienie poleceń opiera się na lokalnych regułach, a generowanie — na komponowalnych modułach Lua. Możesz wpisać dowolny opis, ale funkcje spoza rozpoznanych komponentów będą wymagały dalszej implementacji. Analiza statyczna nie gwarantuje pełnej poprawności programu.
