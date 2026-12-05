@@ -1,7 +1,25 @@
+from .request_parser import parse_request
+
 def plan(task):
-    text = task.lower()
-    if any(x in text for x in ("ekwipun", "inventory", "item")):
-        return ["Zdefiniuj strukturę danych przedmiotów.", "Dodaj dodawanie i usuwanie.", "Dodaj limit pojemności i walidację.", "Dodaj przykład i testy."]
-    if any(x in text for x in ("komend", "command", "chat")):
-        return ["Zdefiniuj format komend.", "Dodaj rejestr komend.", "Dodaj walidację argumentów.", "Dodaj przykłady i testy."]
-    return ["Doprecyzuj wymagania.", "Podziel funkcje na moduły.", "Zaimplementuj moduły.", "Dodaj testy i instrukcję."]
+    spec = parse_request(task)
+    labels = {
+        "inventory": "Utwórz strukturę ekwipunku, limity oraz dodawanie i usuwanie przedmiotów.",
+        "commands": "Zarejestruj komendy i zweryfikuj argumenty.",
+        "config": "Zdefiniuj domyślne ustawienia i dostęp do konfiguracji.",
+        "logger": "Dodaj logger z poziomami INFO, WARN i ERROR.",
+        "events": "Dodaj rejestrację odbiorców i emitowanie zdarzeń.",
+        "state": "Zdefiniuj dozwolone przejścia między stanami.",
+        "save": "Dodaj kodowanie i odczyt danych zapisu z walidacją.",
+    }
+    steps = [labels[name] for name in spec.features]
+    if not steps:
+        steps = [
+            "Zachowaj oryginalny opis jako wymagania projektu.",
+            "Utwórz ogólny szkielet modułu Lua.",
+            "Ręcznie uzupełnij zachowanie spoza lokalnych komponentów.",
+        ]
+    steps.extend([
+        "Dostosuj kod do używanego środowiska Lua.",
+        "Uruchom testy w docelowym środowisku i popraw problemy.",
+    ])
+    return steps
