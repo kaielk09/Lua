@@ -34,7 +34,7 @@ def show_help(colors):
         ("Generowanie kodu", "napisz kod ekwipunku"),
         ("Budowanie projektu", "/build system ekwipunku"),
         ("Analiza pliku", "/analyze player.lua"),
-        ("Pomoc", "/help"),
+        ("Historia", "/history"),\n        ("Pomoc", "/help"),
         ("Wyjście", "/exit"),
     ]
     for label, example in lines:
@@ -64,6 +64,14 @@ def interactive(no_color=False):
             continue
         if low == "/clear":
             os.system("cls" if os.name == "nt" else "clear")
+            continue
+        if low == "/history":
+            history = memory.recent(10)
+            if not history:
+                print(colors.info("Historia jest pusta."))
+            for item in history:
+                print(colors.user("> " + item.get("user", "")))
+                print(colors.info(item.get("assistant", "")[:700]))
             continue
         if low.startswith("/build "):
             request = raw[7:].strip()
